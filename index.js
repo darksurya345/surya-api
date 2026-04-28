@@ -1,24 +1,26 @@
-export default function handler(req, res) {
-  const API_KEY = "suryaX_9f3kL2pQ7z";
+const express = require("express");
+const app = express();
 
+const PORT = process.env.PORT || 3000;
+const API_KEY = "suryaX_9f3kL2pQ7z";
+
+app.get("/", (req, res) => {
+  res.send("API Running 🚀");
+});
+
+app.get("/anime", (req, res) => {
   const { apikey } = req.query;
 
   if (apikey !== API_KEY) {
-    return res.status(403).json({
-      status: false,
-      message: "Invalid API Key"
-    });
+    return res.status(403).json({ status: false, message: "Invalid API Key" });
   }
 
-  if (req.url.includes('/anime')) {
-    return res.status(200).json({
-      status: true,
-      result: "Naruto 😎"
-    });
-  }
-
-  return res.status(200).json({
+  res.json({
     status: true,
-    message: "API Working 🚀"
+    result: "Naruto 😎"
   });
-}
+});
+
+app.listen(PORT, () => {
+  console.log("Server running on port " + PORT);
+});
